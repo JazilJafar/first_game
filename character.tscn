@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dnepudyhfxrcb"]
+
+[ext_resource type="Script" uid="uid://kd7uodb8n455" path="res://character_body_2d.gd" id="1_pjt0s"]
+[ext_resource type="Texture2D" uid="uid://bdgv88c0ybsmi" path="res://character/1 Biker/Biker_idle.png" id="2_wa5vi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bvp3"]
+atlas = ExtResource("2_wa5vi")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lquwl"]
+atlas = ExtResource("2_wa5vi")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("2_wa5vi")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_wa5vi")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5vw27"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bvp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lquwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
+size = Vector2(12, 33)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=104048532]
+script = ExtResource("1_pjt0s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1517072878]
+sprite_frames = SubResource("SpriteFrames_5vw27")
+frame = 2
+frame_progress = 0.07027621
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150187135]
+position = Vector2(-11, 6.5)
+shape = SubResource("RectangleShape2D_kek77")
