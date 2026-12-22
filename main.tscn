@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://75msvknnyo30" path="res://tiles/1 Tiles/IndustrialTile_17.png" id="12_d13ii"]
 [ext_resource type="Texture2D" uid="uid://2h3577fu414n" path="res://tiles/1 Tiles/IndustrialTile_22.png" id="13_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://c80d6ab4glljf" path="res://tiles/1 Tiles/IndustrialTile_23.png" id="14_0odxb"]
+[ext_resource type="Texture2D" uid="uid://csebwwm1xw1wr" path="res://tiles/2 Background/Background.png" id="15_vivmo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1bvp3"]
 atlas = ExtResource("2_h2yge")
@@ -168,9 +169,36 @@ frame_progress = 0.07027621
 position = Vector2(-11, 6.5)
 shape = SubResource("RectangleShape2D_kek77")
 
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1974817905]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=563521749]
-tile_map_data = PackedByteArray("AAD7/wEADAAAAAAAAAD8/wEADAAAAAAAAAD9/wEADAAAAAAAAAD+/wEADAAAAAAAAAD//wEADAAAAAAAAAAAAAEADAAAAAAAAAABAAEADAAAAAAAAAACAAEADAAAAAAAAAADAAEADAAAAAAAAAAEAAEADAAAAAAAAAAFAAEADAAAAAAAAAD6/wEADAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD7/wEADAAAAAAAAAD8/wEADAAAAAAAAAD+/wEADAAAAAAAAAD//wEADAAAAAAAAAAAAAEADAAAAAAAAAABAAEADAAAAAAAAAAEAAEADAAAAAAAAAD6/wEADAAAAAAAAAACAAEADAAAAAAAAAABAAAADAAAAAAAAAD7/wAADAAAAAAAAAADAAEADAAAAAAAAAAGAAEADAAAAAAAAAD9/wEADAAAAAAAAAAHAAEADAAAAAAAAAAIAAEADAAAAAAAAAAJAAEADAAAAAAAAAAJAAAADAAAAAAAAAAKAAEADAAAAAAAAAALAAEADAAAAAAAAAAMAAEADAAAAAAAAAAOAAEADAAAAAAAAAAPAAEADAAAAAAAAAARAAEADAAAAAAAAAASAAEADAAAAAAAAAAOAAAADAAAAAAAAAAPAAAADAAAAAAAAAAQAAEADAAAAAAAAAAUAAEADAAAAAAAAAAVAAEADAAAAAAAAAAWAAEADAAAAAAAAAAXAAEADAAAAAAAAAAVAAAADAAAAAAAAAAYAAEADAAAAAAAAAAZAAEADAAAAAAAAAAaAAEADAAAAAAAAAAbAAEADAAAAAAAAAAcAAEADAAAAAAAAAAaAAAADAAAAAAAAAAZAAAADAAAAAAAAAAYAAAADAAAAAAAAAAdAAEADAAAAAAAAAAeAAEADAAAAAAAAAAgAAEADAAAAAAAAAAhAAEADAAAAAAAAAAiAAEADAAAAAAAAAAjAAEADAAAAAAAAAAkAAEADAAAAAAAAAAlAAEADAAAAAAAAAAjAAAADAAAAAAAAAAmAAEADAAAAAAAAAAnAAEADAAAAAAAAAAoAAEADAAAAAAAAAApAAEADAAAAAAAAAAoAAAADAAAAAAAAAAnAAAADAAAAAAAAAAqAAEADAAAAAAAAAArAAEADAAAAAAAAAAtAAEADAAAAAAAAAAuAAEADAAAAAAAAAAvAAEADAAAAAAAAAA=")
 tile_set = SubResource("TileSet_come4")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1974817905]
-zoom = Vector2(3, 3)
+[node name="Killzone" type="Area2D" parent="." unique_id=248853224]
+position = Vector2(1, 1)
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1184166883]
+visible = false
+z_index = -10
+scroll_scale = Vector2(0.2, 0)
+repeat_size = Vector2(576, 0)
+
+[node name="Background2" type="Sprite2D" parent="Background" unique_id=1412258253]
+scale = Vector2(1, 1.015)
+texture = ExtResource("15_vivmo")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=329589872]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1455235840]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_vivmo")
+expand_mode = 1
