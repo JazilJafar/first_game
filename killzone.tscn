@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://qhqn5i07wtrx"]
+
+[sub_resource type="GDScript" id="GDScript_n74wa"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n74wa"]
+normal = Vector2(0.015848126, 0.9998745)
+distance = -342.0
+
+[node name="Area2D" type="Area2D" unique_id=313101643]
+script = SubResource("GDScript_n74wa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1440266125]
+rotation = -3.1257439
+shape = SubResource("WorldBoundaryShape2D_n74wa")

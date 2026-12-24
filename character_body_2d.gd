@@ -28,3 +28,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		sprite.play("default")
 	move_and_slide()
+
+
+func _ready() -> void:
+	$"../CanvasLayer/GameOver".hide()
+	$"../CanvasLayer/GameOver/Button".pressed.connect(_on_retry_pressed)
+	
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body == self:
+		$"../CanvasLayer/GameOver".show()
+		get_tree().paused = true
+
+func _on_retry_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
