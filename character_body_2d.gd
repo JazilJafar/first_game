@@ -42,3 +42,12 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_retry_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_finish_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		get_tree().call_deferred("change_scene_to_file", "res://win.tscn")
+
+
+func _on_finish_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.
